@@ -40,3 +40,14 @@ if __name__=="__main__":
     porta=int(os.environ.get("PORTA","8080"))
     print(f"Servidor em http://localhost:{porta}")
     ThreadingHTTPServer(("0.0.0.0",porta),H).serve_forever()
+
+# Proteção anti-vazamento e vigia de usuários (registro seguro)
+SENSIVEIS={".env","config.php","senha","password","token","secret",".git","backup","loja.db"}
+def bloqueado(path):
+    p=path.lower()
+    return any(s in p for s in SENSIVEIS) or ".." in p
+def mascarar(texto):
+    import re
+    texto=re.sub(r"[\w.-]+@[\w.-]+","[email]",texto)
+    texto=re.sub(r"\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b","[cpf]",texto)
+    return texto
