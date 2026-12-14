@@ -1,4 +1,4 @@
-# Servidor de Internet 🚀
+# Morfeu 🌙 — Servidor de Internet
 Servidor HTTP em Python (sem instalar nada), com proteções: anti path traversal, anti XSS, headers de segurança, limite de tamanho, rotas `/`, `/saude`, `/api/info`, arquivos da pasta `www/`.
 
 ## Rodar
